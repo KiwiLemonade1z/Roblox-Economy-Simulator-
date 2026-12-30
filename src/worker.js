@@ -1,8 +1,20 @@
-import { simulate } from "./engine.js";
-self.onmessage = ({ data }) => {
+import { balance } from "./analysis/balance.js";
+import { compareBranches, compareOffers } from "./analysis/compare.js";
+import { simulate } from "./engine/simulate.js";
+
+const TASKS = { simulate, balance, offers: compareOffers, branches: compareBranches };
+
+self.onmessage = ({ data: { task, scenario, options } }) => {
+  let lastReport = 0;
+  const onProgress = (progress) => {
+    const now = Date.now();
+    if (now - lastReport < 60) return;
+    lastReport = now;
+    self.postMessage({ progress });
+  };
   try {
-    const base = simulate(data.config);
-    const comparison = data.compare == null ? null : simulate({ ...data.config, paidMultiplier: data.compare });
-    self.postMessage({ base, comparison });
-  } catch (error) { self.postMessage({ error: error.message }); }
+    self.postMessage({ result: TASKS[task](scenario, { ...options, onProgress }) });
+  } catch (error) {
+    self.postMessage({ error: error.message, issues: error.issues ?? null });
+  }
 };

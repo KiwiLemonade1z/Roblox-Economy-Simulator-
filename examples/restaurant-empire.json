@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "name": "Restaurant empire",
+  "description": "A full tycoon with staff, machines, a branching skill tree, running costs, play sessions and paid offers.",
+  "simulation": { "durationHours": 264, "trials": 50, "stepSeconds": 15, "seed": 42, "targetClock": "playtime", "targetTolerance": 0.15 },
+  "player": {
+    "startingCash": 50,
+    "purchasesPerStep": 2,
+    "playerVariation": 0.15,
+    "incomeNoise": 0.1,
+    "activity": { "mode": "sessions", "sessionsPerDay": 2, "sessionMinutes": 45, "sessionVariation": 0.3, "offlineEfficiency": 0.1, "offlineCapHours": 4, "offlineExpenseRate": 0.1 }
+  },
+  "expenses": { "overheadPerSecond": 0.2, "taxRate": 0.05, "onShortage": "strike", "strikeEfficiency": 0.5 },
+  "rebirth": {
+    "cost": { "type": "exponential", "base": 6500, "growth": 2 },
+    "bonus": { "type": "diminishing", "bonus": 0.2, "diminishing": 0.05 },
+    "keepFraction": 0.05,
+    "keepCap": 0.1,
+    "targetHours": 0.4
+  },
+  "skillPoints": { "perRebirth": 1, "perBusiness": 1 },
+  "businesses": [
+    { "id": "food-cart", "name": "Food cart", "cost": 0, "rebirths": 0, "income": 2, "unitPrice": 3, "demandPerSecond": 3 },
+    { "id": "diner", "name": "Diner", "cost": 10000, "rebirths": 3, "income": 8, "unitPrice": 8, "demandPerSecond": 6, "upkeepPerSecond": 1.5, "targetHours": 1 },
+    { "id": "pizzeria", "name": "Pizzeria", "cost": 300000, "rebirths": 11, "income": 40, "unitPrice": 30, "demandPerSecond": 10, "upkeepPerSecond": 8, "targetHours": 3 },
+    { "id": "food-factory", "name": "Food factory", "cost": 6000000, "rebirths": 20, "income": 200, "unitPrice": 120, "demandPerSecond": 20, "upkeepPerSecond": 60, "requiresSkills": ["logistics"], "targetHours": 7 },
+    { "id": "world-franchise", "name": "World franchise", "cost": 120000000, "rebirths": 24, "income": 3000, "upkeepPerSecond": 500, "targetHours": 12 }
+  ],
+  "upgrades": [
+    { "id": "recipes", "name": "Better recipes", "baseCost": 300, "costGrowth": 2.2, "multiplier": 1.15, "maxLevel": 20 },
+    { "id": "advertising", "name": "Advertising", "baseCost": 900, "costGrowth": 2.5, "multiplier": 1.2, "maxLevel": 16, "effect": "demand" },
+    { "id": "ovens", "name": "Faster ovens", "baseCost": 20000, "costGrowth": 2.4, "multiplier": 1.2, "maxLevel": 8, "effect": "production", "target": "pizzeria" }
+  ],
+  "employees": [
+    { "id": "cook", "name": "Cook", "business": "food-cart", "hireCost": 80, "costGrowth": 1.4, "maxCount": 6, "wagePerSecond": 0.4, "labour": 1, "workSeconds": 600, "restSeconds": 120, "tiredEfficiency": 0.6 },
+    { "id": "line-cook", "name": "Line cook", "business": "diner", "hireCost": 900, "costGrowth": 1.4, "maxCount": 8, "wagePerSecond": 1.5, "labour": 1, "workSeconds": 900, "restSeconds": 180, "tiredEfficiency": 0.6 },
+    { "id": "pizza-chef", "name": "Pizza chef", "business": "pizzeria", "hireCost": 12000, "costGrowth": 1.4, "maxCount": 9, "wagePerSecond": 8, "labour": 1, "workSeconds": 900, "restSeconds": 180, "tiredEfficiency": 0.7 },
+    { "id": "operator", "name": "Machine operator", "business": "food-factory", "hireCost": 150000, "costGrowth": 1.35, "maxCount": 15, "wagePerSecond": 60, "labour": 2, "workSeconds": 1200, "restSeconds": 300, "tiredEfficiency": 0.7 }
+  ],
+  "equipment": [
+    { "id": "grill", "name": "Grill", "business": "food-cart", "cost": 150, "costGrowth": 1.6, "maxCount": 4, "unitsPerSecond": 0.8, "labourNeeded": 1, "upkeepPerSecond": 0.1 },
+    { "id": "kitchen-line", "name": "Kitchen line", "business": "diner", "cost": 2500, "costGrowth": 1.5, "maxCount": 5, "unitsPerSecond": 1.2, "labourNeeded": 1, "upkeepPerSecond": 0.8 },
+    { "id": "pizza-oven", "name": "Pizza oven", "business": "pizzeria", "cost": 40000, "costGrowth": 1.5, "maxCount": 6, "unitsPerSecond": 1.5, "labourNeeded": 1, "upkeepPerSecond": 4 },
+    { "id": "assembly-line", "name": "Assembly line", "business": "food-factory", "cost": 600000, "costGrowth": 1.5, "maxCount": 6, "unitsPerSecond": 4, "labourNeeded": 3, "upkeepPerSecond": 40 }
+  ],
+  "skills": [
+    { "id": "service", "name": "Friendly service", "cost": 1, "effects": [{ "type": "income", "value": 1.15 }] },
+    { "id": "speed", "name": "Speed training", "cost": 2, "requires": ["service"], "excludes": ["quality"], "effects": [{ "type": "production", "value": 1.4 }, { "type": "labour", "value": 1.2 }] },
+    { "id": "quality", "name": "Premium quality", "cost": 2, "requires": ["service"], "excludes": ["speed"], "effects": [{ "type": "income", "value": 1.3 }] },
+    { "id": "logistics", "name": "Logistics", "cost": 2, "requires": ["speed", "quality"], "requiresMode": "any", "effects": [{ "type": "expenses", "value": 0.8 }] },
+    { "id": "night-shift", "name": "Night shift", "cost": 3, "requires": ["logistics"], "effects": [{ "type": "offlineEfficiency", "value": 0.15 }, { "type": "offlineCapHours", "value": 4 }] },
+    { "id": "bulk-buying", "name": "Bulk buying", "cost": 3, "requires": ["logistics"], "effects": [{ "type": "investmentCost", "value": 0.75 }, { "type": "upgradeCost", "value": 0.85 }] }
+  ],
+  "offers": [
+    { "id": "double-cash", "name": "2× cash", "type": "gamepass", "priceRobux": 399, "effects": [{ "type": "income", "value": 2 }] },
+    { "id": "auto-manager", "name": "Auto manager", "type": "gamepass", "priceRobux": 199, "effects": [{ "type": "offlineEfficiency", "value": 0.3 }, { "type": "offlineCapHours", "value": 8 }] },
+    { "id": "rush-hour", "name": "Rush hour (3 × 30 min)", "type": "boost", "priceRobux": 49, "quantity": 3, "durationMinutes": 30, "startHours": 1, "effects": [{ "type": "income", "value": 3 }] }
+  ]
+}

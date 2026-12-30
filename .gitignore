@@ -4,3 +4,6 @@ node_modules/
 .env
 .env.*
 coverage/
+.claude/
+__pycache__/
+*.zip

@@ -1,14 +1,28 @@
 {
   "name": "roblox-economy-simulator",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "A browser-based progression balancing simulator for Roblox-style games",
+  "description": "Simulate, balance and debug Roblox game economies in the browser or terminal, with no dependencies",
   "scripts": {
+    "start": "node src/server.js",
+    "simulate": "node src/cli.js simulate",
     "test": "node --test",
-    "simulate": "node src/cli.js",
-    "start": "node src/server.js"
+    "verify": "python3 verification/verify_model.py"
   },
-  "engines": { "node": ">=20" },
-  "license": "MIT"
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "bin": {
+    "roblox-economy": "src/cli.js"
+  },
+  "keywords": [
+    "roblox",
+    "economy",
+    "game-balance",
+    "tycoon",
+    "simulator",
+    "monte-carlo"
+  ]
 }

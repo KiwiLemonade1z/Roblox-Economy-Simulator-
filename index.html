@@ -4,33 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roblox Economy Simulator</title>
-  <link rel="stylesheet" href="/style.css">
+  <meta name="description" content="Simulate, balance and debug Roblox game economies in your browser.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header><div class="brand"><span class="logo">◆</span><span>Economy Lab</span></div><span class="badge">Roblox developer tool</span></header>
-<main>
-  <section class="intro"><div class="eyebrow">PROGRESSION WORKBENCH</div><h1>Economy Simulator</h1><p>Balance your tycoon economy, explore progression times, and find bottlenecks before shipping.</p></section>
-  <div class="layout">
-    <section class="panel settings">
-      <div class="sectionhead"><h2>Simulation settings</h2><span class="badge">Input</span></div>
-      <label>Scenario name<input id="name" type="text" maxlength="100"></label>
-      <div id="settings-fields" class="fields"></div>
-      <details open><summary>Businesses</summary><p class="hint">Businesses unlock in order and persist through rebirths. Income is per second.</p><div id="businesses"></div><button id="add-business" class="secondary">+ Add business</button></details>
-      <details><summary>Rebirth rules</summary><div id="rebirth-fields" class="fields"></div></details>
-      <details><summary>Upgrades</summary><p class="hint">Global multipliers persist through rebirths.</p><div id="upgrades"></div><button id="add-upgrade" class="secondary">+ Add upgrade</button></details>
-      <details><summary>Compare paid boost</summary><p class="hint">Optionally run a second scenario using a different income multiplier.</p><label><input id="compare-enabled" type="checkbox"> Enable comparison</label><label>Comparison multiplier<input id="compare-multiplier" type="number" min="1" max="1000" step="any" value="2"></label></details>
-      <div class="actions"><button id="run" class="primary">Run simulation</button><button id="reset" class="secondary">Reset</button></div>
-      <div class="actions"><button id="export" class="secondary">Export JSON</button><label class="filebutton">Import JSON<input id="import" type="file" accept=".json,application/json"></label></div>
-      <p id="status" role="status" aria-live="polite"></p>
-    </section>
-    <section class="results">
-      <div class="panel"><div class="sectionhead"><h2>Results</h2><span id="run-badge" class="badge">Example</span></div><div id="metrics" class="metrics"></div></div>
-      <div class="panel"><h2>Cash over time</h2><p class="hint">First simulated player. Cash drops when purchases or rebirths occur.</p><canvas id="chart" width="800" height="320" role="img" aria-label="Cash over time chart"></canvas></div>
-      <div class="panel"><h2>Business unlocks</h2><p class="hint">Times include only trials that reached the business. Check the reach rate for unfinished runs.</p><div class="tablewrap"><table><thead><tr><th>Business</th><th>Median</th><th>P10–P90</th><th>Reached</th><th>Target</th><th id="boost-heading" hidden>Boosted median</th></tr></thead><tbody id="unlock-table"></tbody></table></div></div>
-    </section>
+<body data-view="results">
+  <div id="loading" class="loading">
+    <p>Loading the simulator…</p>
+    <p class="note">If this stays here, the page was probably opened as a file. Run <code>npm start</code> in the project folder and open the address it prints.</p>
+    <noscript><p class="error">This page needs JavaScript.</p></noscript>
   </div>
-</main>
-<footer>Local simulation · No Roblox account or connection required</footer>
-<script type="module" src="/src/app.js"></script>
+  <div id="app" class="app" hidden>
+    <header class="top">
+      <h1 class="brand"><img src="favicon.svg" alt="" width="24" height="24">Economy Simulator</h1>
+      <input id="scenario-name" class="scenario-name" type="text" maxlength="100" aria-label="Scenario name" spellcheck="false">
+      <div class="actions">
+        <select id="example" aria-label="Open an example"><option value="">Open an example…</option></select>
+        <label class="button secondary">Import<input id="import" class="sr-only" type="file" accept=".json,application/json"></label>
+        <button id="export" type="button" class="secondary">Export</button>
+        <button id="theme" type="button" class="ghost">Dark mode</button>
+      </div>
+    </header>
+    <div id="view-switch" class="view-switch" role="group" aria-label="Show">
+      <button type="button" data-view="edit">Edit</button>
+      <button type="button" data-view="results">Results</button>
+    </div>
+    <main class="layout">
+      <section class="edit-pane" aria-label="Scenario settings">
+        <nav id="sections" class="sections" aria-label="Settings"></nav>
+        <div id="editor" class="editor"></div>
+      </section>
+      <section id="results" class="results-pane" aria-label="Results">
+        <div class="run-bar">
+          <button id="run" type="button" class="primary">Run</button>
+          <label class="switch"><input id="auto-run" type="checkbox" checked>Run after each change</label>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </div>
+        <div id="tabs" class="tabs" role="tablist" aria-label="Results"></div>
+        <div id="tab-body" class="tab-body" role="tabpanel" data-tab-body><p class="empty">Results appear here after the first run.</p></div>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </div>
+  <script type="module" src="src/ui/app.js"></script>
 </body>
 </html>

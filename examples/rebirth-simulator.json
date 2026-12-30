@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "name": "Rebirth simulator",
+  "description": "A fast click-and-rebirth game. Zones and upgrades reset on every rebirth, and both formulas are custom. It ships unbalanced on purpose: run the balancer to see it hit its targets.",
+  "simulation": { "durationHours": 10, "trials": 60, "stepSeconds": 5, "seed": 7, "targetClock": "elapsed" },
+  "player": { "startingCash": 0, "purchasesPerStep": 3, "playerVariation": 0.25, "incomeNoise": 0.2 },
+  "rebirth": {
+    "cost": { "type": "expression", "expression": "5000 * 1.9^n + 2500 * n^2" },
+    "bonus": { "type": "expression", "expression": "1 + 0.6 * n^1.35" },
+    "requiredBusiness": "forest",
+    "resets": { "businesses": true, "upgrades": true },
+    "targetHours": 0.2
+  },
+  "businesses": [
+    { "id": "meadow", "name": "Meadow", "cost": 0, "income": 3 },
+    { "id": "forest", "name": "Forest", "cost": 600, "income": 9, "targetHours": 0.05 },
+    { "id": "desert", "name": "Desert", "cost": 9000, "income": 60, "rebirths": 3, "targetHours": 0.75 },
+    { "id": "volcano", "name": "Volcano", "cost": 150000, "income": 500, "rebirths": 7, "targetHours": 2 },
+    { "id": "space", "name": "Space", "cost": 4000000, "income": 5000, "rebirths": 12, "targetHours": 5 }
+  ],
+  "upgrades": [
+    { "id": "strength", "name": "Strength", "baseCost": 40, "costGrowth": 1.7, "multiplier": 1.2, "maxLevel": 12 },
+    { "id": "pets", "name": "Pets", "baseCost": 250, "costGrowth": 3, "multiplier": 1.4, "maxLevel": 4 }
+  ],
+  "offers": [
+    { "id": "vip", "name": "VIP", "type": "gamepass", "priceRobux": 249, "effects": [{ "type": "income", "value": 1.5 }] },
+    { "id": "double-strength", "name": "2× for 15 minutes", "type": "boost", "priceRobux": 25, "durationMinutes": 15, "effects": [{ "type": "income", "value": 2 }] }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 2,
+  "name": "Idle factory",
+  "description": "Short check-ins with strong offline earnings. Machines run on their own and customer demand limits output. There are no rebirths.",
+  "simulation": { "durationHours": 336, "trials": 60, "stepSeconds": 10, "seed": 99, "targetClock": "elapsed" },
+  "player": {
+    "startingCash": 100,
+    "purchasesPerStep": 4,
+    "playerVariation": 0.1,
+    "activity": { "mode": "sessions", "sessionsPerDay": 4, "sessionMinutes": 10, "sessionVariation": 0.4, "offlineEfficiency": 0.5, "offlineCapHours": 4, "offlineExpenseRate": 0.5 }
+  },
+  "rebirth": { "enabled": false },
+  "businesses": [
+    { "id": "plank-mill", "name": "Plank mill", "cost": 0, "income": 1, "unitPrice": 1, "demandPerSecond": 8 },
+    { "id": "furniture-shop", "name": "Furniture shop", "cost": 280000, "income": 5, "unitPrice": 6, "demandPerSecond": 12, "targetHours": 24 },
+    { "id": "appliance-plant", "name": "Appliance plant", "cost": 23000000, "income": 20, "unitPrice": 40, "demandPerSecond": 15, "targetHours": 96 },
+    { "id": "robot-works", "name": "Robot works", "cost": 740000000, "income": 100, "unitPrice": 300, "demandPerSecond": 20, "minEarned": 500000000, "targetHours": 240 }
+  ],
+  "upgrades": [
+    { "id": "belts", "name": "Faster belts", "baseCost": 800, "costGrowth": 2.6, "multiplier": 1.2, "maxLevel": 15, "effect": "production" },
+    { "id": "contracts", "name": "Sales contracts", "baseCost": 1500, "costGrowth": 2.8, "multiplier": 1.25, "maxLevel": 15, "effect": "demand" }
+  ],
+  "equipment": [
+    { "id": "saw", "name": "Saw", "business": "plank-mill", "cost": 100, "costGrowth": 1.35, "maxCount": 10, "unitsPerSecond": 1, "labourNeeded": 0, "upkeepPerSecond": 0.1 },
+    { "id": "sander", "name": "Sander", "business": "furniture-shop", "cost": 8000, "costGrowth": 1.35, "maxCount": 12, "unitsPerSecond": 1, "labourNeeded": 0, "upkeepPerSecond": 0.6 },
+    { "id": "press", "name": "Press", "business": "appliance-plant", "cost": 250000, "costGrowth": 1.35, "maxCount": 15, "unitsPerSecond": 1, "labourNeeded": 0, "upkeepPerSecond": 4 },
+    { "id": "robot-arm", "name": "Robot arm", "business": "robot-works", "cost": 4000000, "costGrowth": 1.35, "maxCount": 20, "unitsPerSecond": 1, "labourNeeded": 0, "upkeepPerSecond": 30 }
+  ],
+  "offers": [
+    { "id": "night-crew", "name": "Night crew", "type": "gamepass", "priceRobux": 149, "effects": [{ "type": "offlineEfficiency", "value": 0.5 }] },
+    { "id": "big-storage", "name": "Big storage", "type": "gamepass", "priceRobux": 99, "effects": [{ "type": "offlineCapHours", "value": 8 }] }
+  ]
+}
